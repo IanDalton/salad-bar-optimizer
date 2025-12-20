@@ -1,5 +1,7 @@
-from objects.pan import KitchenPan
-from objects.chef import Chef
+from objects.pan import KitchenPan,PanSection,PanConfig
+from objects.chef import Chef, ChefConfig, ChefRole
+from objects.cooking_station import CookingStation
+from objects.condiment import Condiment
 import simpy
 import random
 # Your Menu Data
@@ -15,6 +17,9 @@ sections = [
     ]
   }
 ]# --- 3. THE DISPATCHER (The Brain) ---
+
+# Pans Setup
+
 def order_generator(env, chefs, kitchen_pans):
     order_id = 0
     while True:
@@ -67,19 +72,20 @@ def run_chef_job(env, chef, order_id, ingredients):
 # --- 4. RUN SIMULATION ---
 env = simpy.Environment()
 
-# Setup Inventory
-pans = {
-    "Mixed Greens": KitchenPan(env, name="Mixed Greens", dims_str="325 x 265", section="Salad and Cold Toppings"),
-    "Tomatoes": KitchenPan(env, name="Tomatoes", dims_str="176 x 162", section="Salad and Cold Toppings"),
-    "Corn": KitchenPan(env, name="Corn", dims_str="176 x 108", section="Salad and Cold Toppings"),
-    "Diced Chicken": KitchenPan(env, name="Diced Chicken", dims_str="200 x 150", section="Proteins and Sides"),
-}
+# Set up pans
 
+KitchenPan(env, PanConfig(condiment=Condiment.MIXED_GREENS, dimensions=PanSection.HALF))
+KitchenPan(env, PanConfig(condiment=Condiment.SHREDDED_LETTUCE, dimensions=PanSection.HALF))
+KitchenPan(env, PanConfig(condiment=Condiment.TOMATOES, dimensions=PanSection.SIXTH))
+KitchenPan(env, PanConfig(condiment=Condiment.CORN, dimensions=PanSection.NINTH))
+KitchenPan(env, PanConfig(condiment=Condiment.DICED_CHICKEN, dimensions=PanSection.SIXTH))
+pans = KitchenPan.pans
 # Setup Staff
-staff = [
-    Chef(env, "Gordon", "Head Chef", pans), # Can do everything, fast
-    Chef(env, "Remy", "Line Cook", pans),   # Can only do Veggie, normal speed
-]
+
+
+Chef(env, "Alice", ChefRole.HEAD_CHEF),
+Chef(env, "Bob", ChefRole.LINE_COOK),
+staff = list(Chef.chefs.values())
 
 # Start Generator
 env.process(order_generator(env, staff, pans))

@@ -2,3 +2,4 @@ pulp==2.7.0
 pandas
 simpy
 matplotlib
+pydantic
