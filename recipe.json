@@ -1,0 +1,62 @@
+{
+  "restaurant": {
+    "name": "Montezuma Roadhouse",
+    "location": "Keystone, CO",
+    "menu": {
+      "salads": [
+        {
+          "name": "Roasted Beet",
+          "price": 18,
+          "ingredients": [
+            { "item": "spring mix", "amount": "4 cups", "unit": "volume" },
+            { "item": "pistachios", "amount": "0.25 cup", "unit": "volume" },
+            { "item": "tomato", "amount": "0.25 cup", "unit": "volume" },
+            { "item": "roasted beets", "amount": "4 oz", "unit": "weight" },
+            { "item": "red onion", "amount": "0.25 cup", "unit": "volume" },
+            { "item": "goat cheese", "amount": "1 oz", "unit": "weight" },
+            { "item": "cracked peppercorn", "amount": "to taste", "unit": "N/A" },
+            { "item": "strawberry vinaigrette", "amount": "2 tbsp", "unit": "volume" }
+          ]
+        },
+        {
+          "name": "Mediterranean",
+          "price": 18,
+          "ingredients": [
+            { "item": "spring mix", "amount": "4 cups", "unit": "volume" },
+            { "item": "cucumber", "amount": "0.25 cup", "unit": "volume" },
+            { "item": "tomatoes", "amount": "0.25 cup", "unit": "volume" },
+            { "item": "red onion", "amount": "0.25 cup", "unit": "volume" },
+            { "item": "feta", "amount": "1 oz", "unit": "weight" },
+            { "item": "garbanzo beans", "amount": "0.25 cup", "unit": "volume" },
+            { "item": "creamy feta vinaigrette", "amount": "2 tbsp", "unit": "volume" }
+          ]
+        },
+        {
+          "name": "Classic Caesar",
+          "price": 18,
+          "ingredients": [
+            { "item": "chopped romaine", "amount": "4 cups", "unit": "volume" },
+            { "item": "shaved parmesan", "amount": "0.25 cup", "unit": "volume" },
+            { "item": "croutons", "amount": "0.25 cup", "unit": "volume" },
+            { "item": "lemon", "amount": "1 wedge", "unit": "N/A" },
+            { "item": "caesar dressing*", "amount": "2 tbsp", "unit": "volume" }
+          ]
+        },
+        {
+          "name": "Montezuma Wedge",
+          "price": 21,
+          "ingredients": [
+            { "item": "iceberg", "amount": "1 quarter head", "unit": "N/A" },
+            { "item": "cherry tomato", "amount": "0.25 cup", "unit": "volume" },
+            { "item": "pickled onion", "amount": "0.25 cup", "unit": "volume" },
+            { "item": "candied pork belly", "amount": "1-2 strips", "unit": "N/A" },
+            { "item": "gorgonzola", "amount": "1 oz", "unit": "weight" },
+            { "item": "radish", "amount": "0.25 cup", "unit": "volume" },
+            { "item": "green onion", "amount": "0.25 cup", "unit": "volume" },
+            { "item": "cabernet buttermilk dressing", "amount": "2 tbsp", "unit": "volume" }
+          ]
+        }
+      ]
+    }
+  }
+}

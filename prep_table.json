@@ -1,0 +1,34 @@
+[
+  {
+    "section": "Salad and Cold Toppings",
+    "items": [
+      { "name": "Mixed Greens", "container_type": "1/2 GN Pan", "dimensions_mm": "325 x 265" },
+      { "name": "Shredded Lettuce", "container_type": "1/2 GN Pan", "dimensions_mm": "325 x 265" },
+      { "name": "Lettuce Heads", "container_type": "1/2 GN Pan", "dimensions_mm": "325 x 265" },
+      { "name": "Cilantro/Herbs", "container_type": "1/9 GN Pan", "dimensions_mm": "176 x 108" },
+      { "name": "Chickpeas", "container_type": "1/9 GN Pan", "dimensions_mm": "176 x 108" },
+      { "name": "Feta Cheese", "container_type": "1/9 GN Pan", "dimensions_mm": "176 x 108" },
+      { "name": "Red Onion", "container_type": "1/9 GN Pan", "dimensions_mm": "176 x 108" },
+      { "name": "Pickled Onion", "container_type": "1/9 GN Pan", "dimensions_mm": "176 x 108" },
+      { "name": "Cucumber", "container_type": "1/6 GN Pan", "dimensions_mm": "176 x 162" },
+      { "name": "Beets", "container_type": "1/6 GN Pan", "dimensions_mm": "176 x 162" },
+      { "name": "Tomatoes", "container_type": "1/6 GN Pan", "dimensions_mm": "176 x 162" },
+      { "name": "Blue Cheese", "container_type": "1/6 GN Pan", "dimensions_mm": "176 x 162" },
+      { "name": "Parmesan", "container_type": "1/6 GN Pan", "dimensions_mm": "176 x 162" },
+      { "name": "Dressings/Sauces", "container_type": "1/6 GN Pan (Deep)", "dimensions_mm": "176 x 162" }
+    ]
+  },
+  {
+    "section": "Proteins and Sides",
+    "items": [
+      { "name": "Jalapeños", "container_type": "1/9 GN Pan", "dimensions_mm": "176 x 108" },
+      { "name": "Corn", "container_type": "1/9 GN Pan", "dimensions_mm": "176 x 108" },
+      { "name": "Edamame", "container_type": "1/9 GN Pan", "dimensions_mm": "176 x 108" },
+      { "name": "Celery", "container_type": "1/6 GN Pan", "dimensions_mm": "176 x 162" },
+      { "name": "Carrots", "container_type": "1/6 GN Pan", "dimensions_mm": "176 x 162" },
+      { "name": "Diced Tuna", "container_type": "1/6 GN Pan", "dimensions_mm": "176 x 162" },
+      { "name": "Diced Chicken", "container_type": "1/6 GN Pan", "dimensions_mm": "176 x 162" },
+      { "name": "Sliced Pork", "container_type": "1/6 GN Pan", "dimensions_mm": "176 x 162" }
+    ]
+  }
+]
