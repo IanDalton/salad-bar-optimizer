@@ -1,15 +1,19 @@
 import simpy
 import random
+import logging
 from pydantic import BaseModel
 from enum import Enum
 from objects.pan import KitchenPan
+
+
+logger = logging.getLogger(__name__)
 class ChefConfig(BaseModel):
     speed: float  # Multiplier for how fast the chef works
-    skills: list[str]  # List of sections the chef can handle
+    skills: list[str]  # List of sections or stations the chef can handle
 
 class ChefRole(Enum):
     HEAD_CHEF = ChefConfig(speed=0.7, skills=["ALL"])  # Fast and can do everything
-    LINE_COOK = ChefConfig(speed=1.0, skills=["Salad and Cold Toppings"])  # Standard speed, limited skills
+    LINE_COOK = ChefConfig(speed=1.0, skills=["COLD_RAIL", "FRYER"])  # Standard speed, limited skills
 
     @property
     def config(self) -> ChefConfig:
@@ -31,6 +35,7 @@ class Chef:
         self.name = name
         self.role = role
         self.kitchen_pans = KitchenPan.pans
+        self.location = "COLD_RAIL"
         
         # SimPy Resource: The chef themselves is a resource (capacity=1)
         # This allows the Order Dispatcher to "grab" a chef when they are free.
@@ -53,10 +58,24 @@ class Chef:
                 return False
         return True
 
-    def make_order(self, order_id, ingredients):
+    def can_run_skill(self, skill: str) -> bool:
+        if "ALL" in self.role.skills:
+            return True
+        return skill in self.role.skills
+
+    def walk_to(self, path_manager, destination: str):
+        if not path_manager:
+            return
+        if self.location == destination:
+            return
+        yield from path_manager.move(self.name, self.location, destination, self.role.speed)
+        self.location = destination
+
+    def make_order(self, order_id, ingredients, path_manager=None):
         """The process of physically making the salad"""
-        print(f"[{self.env.now:5.1f}s] \U0001F468\u200D\U0001F373 {self.name} ({self.role.name}) STARTED Order #{order_id}")
-        
+        logger.info("[%0.1fs] %s (%s) STARTED Order #%s", self.env.now, self.name, self.role.name, order_id)
+        if path_manager:
+            yield from self.walk_to(path_manager, "COLD_RAIL")
         for item_name in ingredients:
             pan = self.kitchen_pans.get(item_name)
             if not pan: continue
@@ -71,4 +90,11 @@ class Chef:
             # If empty, this will BLOCK here until refilled
             yield self.env.process(pan.take_scoop(1))
             
-        print(f"[{self.env.now:5.1f}s] \U00002705 {self.name} FINISHED Order #{order_id}")
+        logger.info("[%0.1fs] %s FINISHED Order #%s", self.env.now, self.name, order_id)
+
+    def run_station_job(self, order_id, station, item_name, cook_time_seconds, path_manager, wait_for_completion=True):
+        logger.info("[%0.1fs] %s heading to %s for Order #%s (%s)", self.env.now, self.name, station.name, order_id, item_name)
+        yield from self.walk_to(path_manager, station.location)
+        yield self.env.process(station.add_item(item_name, cook_time_seconds, wait_for_completion=wait_for_completion))
+        yield from self.walk_to(path_manager, "PASS")
+        logger.info("[%0.1fs] %s from %s delivered to PASS for Order #%s", self.env.now, item_name, station.name, order_id)
